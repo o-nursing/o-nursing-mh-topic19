@@ -1,2 +1,360 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Loading</title></head><body>Loading</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة الموضوع التاسع عشر: السياق — التعافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — الترم الثاني • تمريض الصحة النفسية</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>الموضوع التاسع عشر: السياق — التعافي<span class="en">Topic 19 — The Context: Recovery</span></h1>
+    <div class="meta">
+      <span class="pill">40 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ + مقالي</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">أسئلة إضافية شاملة كل أفكار الموضوع: التعافي والاندماج الاجتماعي، الكفاءات الأربع، السياق والتحدي، عملية التعافي ونماذجها، نموذج المد والجزر بمجالاته التلاتة، وعوامل التعافي الإيجابية — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (40)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (15)</button>
+      <button class="lvl" data-lvl="hard">صعب (10)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموضوع التاسع عشر</button>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من محتوى المحاضرة<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"id": 1, "level": "easy", "type": "mcq", "q": "Recovery as a therapeutic process is:", "options": ["A minor part of practice.", "An integral part of mental health nursing practice.", "Unrelated to nursing.", "Only for doctors."], "correct": 1, "hint": "Integral — a core part of the practice.", "explain": "Recovery as a therapeutic process is an <b>integral part</b> of mental health nursing practice."},
+  {"id": 2, "level": "easy", "type": "mcq", "q": "Nurses often see recovery as:", "options": ["Eliminating or controlling symptoms of mental distress.", "Giving more medication.", "Discharging the patient quickly.", "Ignoring the patient."], "correct": 0, "hint": "Eliminating or controlling symptoms — the narrow view.", "explain": "Mental health nurses often see recovery in terms of <b>eliminating or controlling symptoms</b> of mental distress."},
+  {"id": 3, "level": "easy", "type": "mcq", "q": "The narrow view of recovery focuses only on:", "options": ["The whole person.", "Symptoms.", "Hopes and aspirations.", "Social inclusion."], "correct": 1, "hint": "Symptoms only = narrow.", "explain": "Seeing recovery only as eliminating or controlling symptoms is <b>quite a narrow</b> view."},
+  {"id": 4, "level": "easy", "type": "mcq", "q": "Recovery should be:", "options": ["A whole-person approach.", "A medication-only approach.", "A hospital-only approach.", "A punishment approach."], "correct": 0, "hint": "Whole-person, not symptoms-only.", "explain": "Recovery should be a <b>whole-person approach</b>."},
+  {"id": 5, "level": "easy", "type": "mcq", "q": "The meaning of recovery is embedded within:", "options": ["Hospital rules.", "The hopes and aspirations of the individual.", "The drug chart.", "The doctor's notes."], "correct": 1, "hint": "Hopes and aspirations of the individual.", "explain": "The meaning of recovery is embedded within the <b>hopes and aspirations of the individual</b>."},
+  {"id": 6, "level": "easy", "type": "mcq", "q": "Recovery is also about:", "options": ["Social inclusion.", "Social isolation.", "Staying in bed.", "Avoiding people."], "correct": 0, "hint": "Social inclusion — meaningful lives within society.", "explain": "Recovery is also about <b>social inclusion</b> — individuals supported to live meaningful lives within society."},
+  {"id": 7, "level": "easy", "type": "mcq", "q": "Nurses should engage with individuals in a way that is:", "options": ["Person-centered.", "Nurse-centered.", "Hospital-centered.", "Drug-centered."], "correct": 0, "hint": "Person-centered.", "explain": "Engage in a way that is <b>person-centered</b> and promotes social inclusion and recovery."},
+  {"id": 8, "level": "easy", "type": "mcq", "q": "Practice should be recovery-focused:", "options": ["Only in hospital.", "Whatever the context or setting.", "Only on Mondays.", "Only for young patients."], "correct": 1, "hint": "Whatever the context or setting.", "explain": "Ensure practice is <b>recovery-focused whatever the context or setting</b>."},
+  {"id": 9, "level": "easy", "type": "mcq", "q": "Nurses should promote the individual's:", "options": ["Dependence.", "Self-determination and expertise.", "Silence.", "Isolation."], "correct": 1, "hint": "Self-determination and expertise.", "explain": "Promote the <b>self-determination and expertise</b> of individuals with mental health problems."},
+  {"id": 10, "level": "easy", "type": "mcq", "q": "There is ____ agreed definition of recovery.", "options": ["One.", "No single.", "A perfect.", "A final."], "correct": 1, "hint": "No single agreed definition — that's the challenge.", "explain": "There is <b>no single agreed definition</b> of recovery."},
+  {"id": 11, "level": "easy", "type": "mcq", "q": "Recovery is relative to:", "options": ["The hospital building.", "The individual and their circumstances.", "The weather.", "The medication brand."], "correct": 1, "hint": "Relative to the individual and their circumstances.", "explain": "Recovery should be seen as being <b>relative to the individual and their circumstances</b>."},
+  {"id": 12, "level": "easy", "type": "mcq", "q": "One aim of recovery is:", "options": ["Promoting wellbeing.", "Promoting illness.", "Reducing opportunity.", "Taking control away."], "correct": 0, "hint": "Promoting wellbeing.", "explain": "Aims of recovery include <b>promoting wellbeing</b>, maximizing opportunity, empowering individuals to take control, and facilitating finding meaning and purpose."},
+  {"id": 13, "level": "easy", "type": "mcq", "q": "Recovery is viewed as a:", "options": ["Destination.", "Journey rather than a destination.", "Race.", "Test."], "correct": 1, "hint": "A journey, not a destination.", "explain": "Recovery is viewed as a <b>“journey rather than a destination”</b>."},
+  {"id": 14, "level": "easy", "type": "mcq", "q": "Key values in recovery are optimism, commitment and:", "options": ["Despair.", "Hope.", "Fear.", "Anger."], "correct": 1, "hint": "Optimism, commitment and hope.", "explain": "<b>Optimism, commitment and hope</b> are key values."},
+  {"id": 15, "level": "easy", "type": "mcq", "q": "Support in recovery should be:", "options": ["Systematic but also innovative.", "Random.", "Rigid only.", "Absent."], "correct": 0, "hint": "Systematic but also innovative.", "explain": "Support should be <b>systematic but also innovative</b>."},
+  {"id": 16, "level": "med", "type": "mcq", "q": "The nurse's practice should value, respect and explore:", "options": ["The hospital budget.", "The meaning of an individual's mental distress.", "The drug prices.", "The staff rota."], "correct": 1, "hint": "The meaning of the individual's distress.", "explain": "Practice should <b>value, respect and explore the meaning</b> of an individual's mental distress."},
+  {"id": 17, "level": "med", "type": "mcq", "q": "Nurses should work with people living with mental distress, other professionals and agencies to:", "options": ["Close services.", "Shape services in a way that aids recovery.", "Increase costs.", "Reduce contact."], "correct": 1, "hint": "Shape services that aid recovery.", "explain": "Work with people, other professionals and agencies to <b>shape services in a way that aids recovery</b>."},
+  {"id": 18, "level": "med", "type": "mcq", "q": "The recovery process is constantly redefined by:", "options": ["The nurse.", "The individual's ever changing needs.", "The policy.", "The family."], "correct": 1, "hint": "Ever changing needs.", "explain": "The recovery process is being <b>constantly redefined by their ever changing needs</b>."},
+  {"id": 19, "level": "med", "type": "mcq", "q": "The nurse needs to be both ____ to the service user's ever-evolving needs.", "options": ["Deaf and blind.", "Receptive and responsive.", "Strict and rigid.", "Absent and silent."], "correct": 1, "hint": "Receptive and responsive.", "explain": "The nurse needs to be both <b>receptive and responsive</b> to the service user's ever-evolving needs."},
+  {"id": 20, "level": "med", "type": "mcq", "q": "Which of the following is an aim of recovery?", "options": ["Maximizing opportunity.", "Minimizing opportunity.", "Ignoring wellbeing.", "Removing purpose."], "correct": 0, "hint": "Maximizing opportunity.", "explain": "Aims include <b>maximizing opportunity</b>."},
+  {"id": 21, "level": "med", "type": "mcq", "q": "Which of the following is an aim of recovery?", "options": ["Empowering individuals to take control.", "Controlling individuals.", "Taking away choices.", "Forcing treatment."], "correct": 0, "hint": "Empowering individuals to take control.", "explain": "Aims include <b>empowering individuals to take control</b>."},
+  {"id": 22, "level": "med", "type": "mcq", "q": "Which of the following is an aim of recovery?", "options": ["Finding meaning and purpose.", "Removing meaning.", "Ignoring purpose.", "Forgetting hopes."], "correct": 0, "hint": "Facilitating finding meaning and purpose.", "explain": "Aims include <b>facilitating and supporting the individual in finding meaning and purpose</b>."},
+  {"id": 23, "level": "med", "type": "mcq", "q": "Which is a model of recovery?", "options": ["Collaborative recovery model.", "Punishment model.", "Isolation model.", "Drug-only model."], "correct": 0, "hint": "Collaborative recovery model.", "explain": "Models of recovery include the <b>collaborative recovery model</b>, strengths model, tidal model, and wellbeing and recovery action plan approach."},
+  {"id": 24, "level": "med", "type": "mcq", "q": "Which is a model of recovery?", "options": ["Strengths model.", "Weakness model.", "Fear model.", "Punishment model."], "correct": 0, "hint": "Strengths model.", "explain": "Models include the <b>strengths model</b>."},
+  {"id": 25, "level": "med", "type": "mcq", "q": "The tidal model is particularly pertinent to mental health nurses because:", "options": ["It is the oldest model.", "It was created by mental health nurses in collaboration with service users.", "It needs no nurses.", "It is about the sea."], "correct": 1, "hint": "Created by nurses WITH service users.", "explain": "The tidal model is particularly pertinent because it was <b>created by mental health nurses in collaboration with mental health service users</b>."},
+  {"id": 26, "level": "med", "type": "mcq", "q": "The self-domain of the tidal model is:", "options": ["The narrative or story-telling component.", "The medication chart.", "The hospital ward.", "The doctor's office."], "correct": 0, "hint": "Self-domain = narrative / story-telling.", "explain": "<b>Self-domain — narrative or story-telling component</b>."},
+  {"id": 27, "level": "med", "type": "mcq", "q": "The world domain of the tidal model is where:", "options": ["The story is hidden.", "The narrative component is shared with others.", "Recovery stops.", "The patient is alone."], "correct": 1, "hint": "Shared with others.", "explain": "<b>World domain — where this narrative component is shared with others</b>."},
+  {"id": 28, "level": "med", "type": "mcq", "q": "The others domain of the tidal model is where:", "options": ["Recovery is enacted through the care delivery process.", "The patient is ignored.", "Care stops.", "The story is forgotten."], "correct": 0, "hint": "Recovery enacted through care delivery.", "explain": "<b>Others domain — this is where recovery is enacted through the care delivery process</b>."},
+  {"id": 29, "level": "med", "type": "mcq", "q": "The nurse must support the individual so that the individual's story is:", "options": ["Ignored.", "Actively valued as a core part of care delivery.", "Kept secret.", "Changed."], "correct": 1, "hint": "Actively valued as a core part of care.", "explain": "The individual's story must be <b>actively valued as a core part of the care delivery process</b>."},
+  {"id": 30, "level": "med", "type": "mcq", "q": "Interventions in recovery must be outcome focused but also:", "options": ["Rigid.", "Adaptable to changing need.", "Fixed forever.", "Unchanged."], "correct": 1, "hint": "Adaptable to changing need.", "explain": "Interventions have to be <b>outcome focused</b> but also <b>adaptable to changing need</b>."},
+  {"id": 31, "level": "hard", "type": "mcq", "q": "Which factor positively influences the recovery process?", "options": ["Isolation.", "Positive and sustainable relationships.", "Meaningless activity.", "Unhealthy environment."], "correct": 1, "hint": "Positive and sustainable relationships.", "explain": "Factors positively influencing recovery include <b>positive and sustainable relationships</b>."},
+  {"id": 32, "level": "hard", "type": "mcq", "q": "Which factor positively influences the recovery process?", "options": ["Autonomy.", "Dependence.", "Helplessness.", "Stigma."], "correct": 0, "hint": "Autonomy.", "explain": "Factors include <b>autonomy</b>."},
+  {"id": 33, "level": "hard", "type": "mcq", "q": "Which factor positively influences the recovery process?", "options": ["Resilience.", "Fragility.", "Hopelessness.", "Passivity."], "correct": 0, "hint": "Resilience.", "explain": "Factors include <b>resilience</b>."},
+  {"id": 34, "level": "hard", "type": "mcq", "q": "Which is NOT a factor that positively influences recovery?", "options": ["Meaningful activity.", "Personal growth.", "A supportive social network.", "An unhealthy living environment."], "correct": 3, "hint": "A HEALTHY living environment helps — unhealthy does not.", "explain": "Factors include <b>a healthy living environment</b> — not an unhealthy one."},
+  {"id": 35, "level": "hard", "type": "mcq", "q": "Which combination lists all four models of recovery?", "options": ["Collaborative, strengths, tidal, wellbeing and recovery action plan.", "Collaborative, medical, tidal, punishment.", "Strengths, weakness, tidal, isolation.", "Medical, surgical, tidal, strengths."], "correct": 0, "hint": "All four: collaborative, strengths, tidal, WRAP.", "explain": "The four models are: <b>collaborative recovery model, strengths model, tidal model, and wellbeing and recovery action plan approach</b>."},
+  {"id": 36, "level": "hard", "type": "mcq", "q": "The challenge of a recovery-based approach is that the nurse's practice must be:", "options": ["Fixed and unchanging.", "Positively redefined by the service user's experiences.", "Based on medication only.", "The same for everyone."], "correct": 1, "hint": "Positively redefined by these experiences.", "explain": "The nurse's practice must be <b>positively redefined by these experiences</b> — receptive and responsive to ever-evolving needs."},
+  {"id": 37, "level": "hard", "type": "mcq", "q": "Which competency involves using personal qualities and interpersonal skills?", "options": ["Engaging person-centered.", "Developing and maintaining a recovery-focused therapeutic relationship.", "Shaping services.", "Valuing distress."], "correct": 1, "hint": "Using personal qualities + interpersonal skills → recovery-focused therapeutic relationship.", "explain": "Promote self-determination while using <b>personal qualities and interpersonal skills</b> to develop and maintain a <b>recovery-focused therapeutic relationship</b>."},
+  {"id": 38, "level": "hard", "type": "mcq", "q": "A whole-person approach means focusing on:", "options": ["Symptoms only.", "The person as a whole, not just symptoms.", "Medication only.", "The diagnosis only."], "correct": 1, "hint": "The whole person, not just symptoms.", "explain": "A <b>whole-person approach</b> is taken <b>rather than just focusing on symptoms</b>."},
+  {"id": 39, "level": "hard", "type": "tf", "q": "Recovery should be seen as relative to the individual and their circumstances.", "correct": true, "hint": "Relative — redefined by ever-changing needs.", "explain": "TRUE — recovery should be seen as <b>relative to the individual and their circumstances</b>."},
+  {"id": 40, "level": "hard", "type": "written", "q": "List the seven factors that positively influence the recovery process.", "model": "Positive and sustainable relationships; meaningful activity; autonomy; resilience; personal growth; a healthy living environment; a supportive social network.", "hint": "Seven factors — relationships, activity, autonomy, resilience, growth, environment, network.", "explain": "The seven factors are: <b>positive and sustainable relationships, meaningful activity, autonomy, resilience, personal growth, a healthy living environment, and a supportive social network</b>."}
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_topic19_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 40 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=40);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl);
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+});
+refreshHome();
+</script>
+</body>
+</html>
