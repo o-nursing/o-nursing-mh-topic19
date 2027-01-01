@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 148 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. List the four competencies required of mental health nurses in recovery.</summary><p>Person-centred engagement, recovery-focused practice, supporting self-determination and expertise, and collaborative work with people, professionals and agencies to shape services.</p><small>Memo pp. 144</small></details><details dir="ltr"><summary>14. List the four aims of recovery.</summary><p>Promote wellbeing, maximise opportunity, empower the person to take control and support the search for meaning and purpose.</p><small>Memo pp. 145</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -833,8 +840,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Recovery is relative to whom?",
-  "explain": "التعافي نسبي للفرد وظروفه، مش وصفة ثابتة.",
-  "src": "Transferred from the memo — Topic 19 question page (Q10)"
+  "explain": "On this basis recovery should be seen as being relative to the individual and their circumstances, meaning that the recovery process for that individual is being constantly redefined by their ever changing needs. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-MCQ-Q11",
@@ -849,8 +856,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "What constantly redefines the process?",
-  "explain": "عملية التعافي بتُعاد صياغتها باستمرار مع احتياجات الفرد المتغيرة.",
-  "src": "Transferred from the memo — Topic 19 question page (Q11)"
+  "explain": "On this basis recovery should be seen as being relative to the individual and their circumstances, meaning that the recovery process for that individual is being constantly redefined by their ever changing needs. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-MCQ-Q12",
@@ -866,7 +873,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Recall the aims of recovery.",
   "explain": "كلها أهداف: تعزيز العافية وتعظيم الفرص وتمكين الأفراد من السيطرة.",
-  "src": "Transferred from the memo — Topic 19 question page (Q12)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-MCQ-Q13",
@@ -881,8 +888,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Journey or destination?",
-  "explain": "التعافي رحلة مش وجهة.",
-  "src": "Transferred from the memo — Topic 19 question page (Q13)"
+  "explain": "Recovery is viewed as a “journey rather than a destination”. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-MCQ-Q14",
@@ -897,8 +904,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Recall the key values.",
-  "explain": "القيم الأساسية: التفاؤل والالتزام والأمل.",
-  "src": "Transferred from the memo — Topic 19 question page (Q14)"
+  "explain": "Optimism, commitment and hope are key values. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-MCQ-Q15",
@@ -913,8 +920,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Who created the tidal model?",
-  "explain": "نموذج Tidal اتعمل على إيد ممرضات صحة نفسية بالتعاون مع مستخدمي الخدمة.",
-  "src": "Transferred from the memo — Topic 19 question page (Q15)"
+  "explain": "The tidal model is particularly pertinent to mental health nurses as it has been created by mental health nurses in collaboration with mental health service users. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-TF-Q19",
@@ -923,8 +930,8 @@ const QUESTIONS = [
   "q": "Support in the recovery process should be systematic but also innovative.",
   "correct": true,
   "hint": "Recall the process features.",
-  "explain": "صح — الدعم لازم يكون منظم لكن مبتكر كمان.",
-  "src": "Transferred from the memo — Topic 19 question page (Q19)"
+  "explain": "Support should be systematic but also innovative. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-TF-Q20",
@@ -934,7 +941,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the positive factors.",
   "explain": "صح — الشبكة الاجتماعية الداعمة من العوامل اللي بتأثر إيجابياً على التعافي.",
-  "src": "Transferred from the memo — Topic 19 question page (Q20)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "L-T19-Written-Q23",
@@ -944,7 +951,7 @@ const QUESTIONS = [
   "model": "A whole-person approach is taken rather than just focusing on symptoms; recovery is viewed as a journey rather than a destination; optimism, commitment and hope are key values; support should be systematic but also innovative.",
   "hint": "List the four features of the recovery process.",
   "explain": "A whole-person approach is taken rather than just focusing on symptoms; recovery is viewed as a journey rather than a destination; optimism, commitment and hope are key values; support should be systematic but also innovative.",
-  "src": "Transferred from the memo — Topic 19 question page (Q23)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "L-T19-Written-Q24",
@@ -954,7 +961,7 @@ const QUESTIONS = [
   "model": "Models: collaborative recovery model, strengths model, tidal model, wellbeing and recovery action plan approach. Tidal model domains: self-domain (narrative or story-telling), world domain (the narrative shared with others), others domain (recovery enacted through the care delivery process).",
   "hint": "List the four models, then the three tidal domains.",
   "explain": "Models: collaborative recovery model, strengths model, tidal model, wellbeing and recovery action plan approach. Tidal model domains: self-domain (narrative or story-telling), world domain (the narrative shared with others), others domain (recovery enacted through the care delivery process).",
-  "src": "Transferred from the memo — Topic 19 question page (Q24)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "L-T19-Written-Q25",
@@ -964,7 +971,7 @@ const QUESTIONS = [
   "model": "Positive and sustainable relationships; meaningful activity; autonomy; resilience; personal growth; a healthy living environment; a supportive social network.",
   "hint": "List the seven factors that positively influence recovery.",
   "explain": "Positive and sustainable relationships; meaningful activity; autonomy; resilience; personal growth; a healthy living environment; a supportive social network.",
-  "src": "Transferred from the memo — Topic 19 question page (Q25)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-01",
@@ -979,8 +986,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the opening statement.",
-  "explain": "التعافي جزء أساسي من ممارسة تمريض الصحة النفسية.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "Recovery as a therapeutic process is an integral part of mental health nursing practice. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-02",
@@ -995,8 +1002,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the narrow view.",
-  "explain": "الممرضات غالباً بيشوفوا التعافي إزالة أو تحكم في الأعراض — ودي نظرة ضيقة.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "As a process mental health nurses often see recovery in terms of eliminating or controlling symptoms of mental distress. This view is quite a narrow, as recovery should be a whole-person approach where the meaning of recovery is embedded within the hopes and aspirations of the individual. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-03",
@@ -1012,7 +1019,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "How is the symptom-only view described?",
   "explain": "النظرة دي ضيقة جداً؛ التعافي نهج شامل للشخص كله.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-04",
@@ -1027,8 +1034,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall where the meaning of recovery sits.",
-  "explain": "معنى التعافي مرتبط بآمال الشخص وطموحاته.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "As a process mental health nurses often see recovery in terms of eliminating or controlling symptoms of mental distress. This view is quite a narrow, as recovery should be a whole-person approach where the meaning of recovery is embedded within the hopes and aspirations of the individual. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-05",
@@ -1043,8 +1050,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the social inclusion part.",
-  "explain": "الاندماج الاجتماعي: دعم الأفراد يعيشوا حياة ليها معنى داخل المجتمع.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "Recovery is also about social inclusion where individuals are supported to live meaningful lives within society. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-06",
@@ -1059,8 +1066,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the first competency.",
-  "explain": "تعامل محورها الشخص وبتعزز الاندماج الاجتماعي والتعافي.",
-  "src": "v5 p.185 — 2. Competencies"
+  "explain": "Effectively engage with individuals with mental health problems in a way that is person- centered and also promotes social inclusion and recovery. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-07",
@@ -1075,8 +1082,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the second competency.",
-  "explain": "الممارسة مركزة على التعافي مهما كان السياق أو المكان.",
-  "src": "v5 p.185 — 2. Competencies"
+  "explain": "Ensure their practice is recovery-focused whatever the context or setting and that it values, respects and explores the meaning of an individual&#x27;s mental distress. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-08",
@@ -1091,8 +1098,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall what practice explores.",
-  "explain": "بتقدّر وتحترم وتستكشف معنى الضيق النفسي للفرد.",
-  "src": "v5 p.185 — 2. Competencies"
+  "explain": "Ensure their practice is recovery-focused whatever the context or setting and that it values, respects and explores the meaning of an individual&#x27;s mental distress. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-09",
@@ -1107,8 +1114,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the third competency.",
-  "explain": "تعزيز تقرير المصير وخبرة الأفراد مع علاقة علاجية مركزة على التعافي.",
-  "src": "v5 p.185 — 2. Competencies"
+  "explain": "Promote the self-determination and expertise of individuals with mental health problems while using their personal qualities and interpersonal skills to develop and maintain a recovery focused therapeutic relationship. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-10",
@@ -1123,8 +1130,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the fourth competency.",
-  "explain": "تشكيل الخدمات بطريقة تساعد على التعافي.",
-  "src": "v5 p.185 — 2. Competencies"
+  "explain": "Work with people living with mental distress, other professionals and agencies to shape services in a way that aids recovery. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-11",
@@ -1139,8 +1146,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the context challenge.",
-  "explain": "فيه دوافع مهنية وسياسية لكن مفيش تعريف واحد متفق عليه للتعافي.",
-  "src": "v5 p.185 — 3. The Context"
+  "explain": "Utilizing a recovery-based approach presents a significant challenge for mental health nurses especially where there are professional and policy drivers for such an approach but no single agreed definition of recovery. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-12",
@@ -1155,8 +1162,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recovery is relative to whom?",
-  "explain": "التعافي بيتحدد حسب كل شخص وظروفه.",
-  "src": "v5 p.186 — 3. The Context"
+  "explain": "On this basis recovery should be seen as being relative to the individual and their circumstances, meaning that the recovery process for that individual is being constantly redefined by their ever changing needs. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-13",
@@ -1171,8 +1178,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the nurse's challenge.",
-  "explain": "الممرضة تستقبل وتستجيب لاحتياجات مستخدم الخدمة المتطورة وممارستها تتطور مع تجربته.",
-  "src": "v5 p.186 — 3. The Context"
+  "explain": "The challenge for the mental health nurse in these circumstances is that they need to be both receptive and responsive to the service user&#x27;s ever-evolving needs in a way that their practice is positively redefined by these experiences. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-14",
@@ -1188,7 +1195,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Recall the four aims.",
   "explain": "تعزيز العافية وتعظيم الفرص من أهداف التعافي الأربعة.",
-  "src": "v5 p.186 — 3. The Context"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-15",
@@ -1204,7 +1211,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Check which list they sit in.",
   "explain": "تمكين الأفراد وإيجاد معنى وهدف من أهداف التعافي.",
-  "src": "v5 p.186 — 3. The Context"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-16",
@@ -1219,8 +1226,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the first process feature.",
-  "explain": "نهج شامل للشخص كله بدل التركيز على الأعراض بس.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "explain": "A whole-person approach is taken rather than just focusing on symptoms. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-17",
@@ -1235,8 +1242,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the key values.",
-  "explain": "التفاؤل والالتزام والأمل قيم أساسية.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "explain": "Optimism, commitment and hope are key values. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-18",
@@ -1251,8 +1258,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the four models.",
-  "explain": "النماذج الأربعة: التعاوني ونقاط القوة وTidal وخطة عمل العافية والتعافي.",
-  "src": "v5 p.186 — 5. The Components of Recovery"
+  "explain": "Wellbeing and recovery action plan approach. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-19",
@@ -1267,8 +1274,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Who created the tidal model?",
-  "explain": "اتعمل على إيد ممرضات صحة نفسية بالتعاون مع مستخدمي الخدمة.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "explain": "The tidal model is particularly pertinent to mental health nurses as it has been created by mental health nurses in collaboration with mental health service users. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-20",
@@ -1283,8 +1290,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the three domains.",
-  "explain": "مجال الذات مكون السرد أو حكي القصة.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "explain": "Self-domain – narrative or story-telling component. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-21",
@@ -1299,8 +1306,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the three domains.",
-  "explain": "مجال العالم حيث مكون السرد بيتشارك مع الآخرين.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "explain": "World domain – where this narrative component is shared with others. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-22",
@@ -1315,8 +1322,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the three domains.",
-  "explain": "مجال الآخرين حيث التعافي بيتحقق من خلال عملية تقديم الرعاية.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "explain": "Others domain – this is where recovery is enacted through the care delivery process. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-23",
@@ -1331,8 +1338,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the story's place in care.",
-  "explain": "قصة المريض هي قلب الرعاية مش مجرد معلومة في الملف.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "The mental health nurse in the recovery process must be able to support the individual in a way that the individual&#x27;s story is actively valued as a core part of the care delivery process. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-24",
@@ -1347,8 +1354,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the intervention balance.",
-  "explain": "التدخلات مركزة على النتيجة لكن قابلة للتكيف مع الاحتياج المتغير.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "The nurse must also recognize that interventions have to be outcome focused but they also have to be adaptable to changing need. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-25",
@@ -1363,8 +1370,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the seven positive factors.",
-  "explain": "العلاقات الإيجابية والمستدامة من العوامل الإيجابية السبعة.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "Positive and sustainable relationships. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-26",
@@ -1379,8 +1386,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Check which list they sit in.",
-  "explain": "نشاط ليه معنى واستقلالية ومرونة من العوامل الإيجابية.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "Factors that positively influence the recovery process (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-27",
@@ -1395,8 +1402,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the positive factors.",
-  "explain": "النمو الشخصي والبيئة الصحية والشبكة الداعمة بيأثروا إيجابياً على التعافي.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "Factors that positively influence the recovery process (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-GEN-28",
@@ -1411,8 +1418,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Apply the narrow-view idea.",
-  "explain": "التركيز على إزالة الأعراض بس هو النظرة الضيقة للتعافي.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "As a process mental health nurses often see recovery in terms of eliminating or controlling symptoms of mental distress. This view is quite a narrow, as recovery should be a whole-person approach where the meaning of recovery is embedded within the hopes and aspirations of the individual. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-29",
@@ -1422,7 +1429,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Recall the narrow view warning.",
   "explain": "غلط — دي نظرة ضيقة؛ التعافي نهج شامل للشخص وآماله واندماجه الاجتماعي.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-30",
@@ -1432,7 +1439,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Recall the context challenge.",
   "explain": "غلط — مفيش تعريف واحد متفق عليه، وده تحدي النهج القائم على التعافي.",
-  "src": "v5 p.185 — 3. The Context"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-31",
@@ -1441,8 +1448,8 @@ const QUESTIONS = [
   "q": "Support in the recovery process should be systematic but also innovative.",
   "correct": true,
   "hint": "Recall the process features.",
-  "explain": "صح — الدعم منظم لكن مبتكر كمان.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "explain": "Support should be systematic but also innovative. (Memo p.145 | PDF p.146)",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-GEN-32",
@@ -1452,7 +1459,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the positive factors.",
   "explain": "صح — الشبكة الاجتماعية الداعمة من العوامل الإيجابية.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-33",
@@ -1462,7 +1469,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Journey or destination?",
   "explain": "غلط — التعافي رحلة مش وجهة.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-34",
@@ -1471,8 +1478,8 @@ const QUESTIONS = [
   "q": "The meaning of recovery is embedded within the hopes and aspirations of the individual.",
   "correct": true,
   "hint": "Recall the whole-person approach.",
-  "explain": "صح — معنى التعافي مرتبط بآمال الشخص وطموحاته.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "explain": "As a process mental health nurses often see recovery in terms of eliminating or controlling symptoms of mental distress. This view is quite a narrow, as recovery should be a whole-person approach where the meaning of recovery is embedded within the hopes and aspirations of the individual. (Memo p.144 | PDF p.145)",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-GEN-35",
@@ -1482,7 +1489,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Recall the second competency.",
   "explain": "غلط — مهما كان السياق أو المكان.",
-  "src": "v5 p.185 — 2. Competencies"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-36",
@@ -1492,7 +1499,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Who created the tidal model?",
   "explain": "غلط — اتعمل بممرضات صحة نفسية بالتعاون مع مستخدمي الخدمة.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-37",
@@ -1502,7 +1509,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the positive factors.",
   "explain": "صح — الاستقلالية والمرونة من العوامل الإيجابية السبعة.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-GEN-38",
@@ -1511,8 +1518,8 @@ const QUESTIONS = [
   "q": "Interventions must be outcome focused and adaptable to changing need.",
   "correct": true,
   "hint": "Recall the intervention balance.",
-  "explain": "صح — مركزة على النتيجة وقابلة للتكيف مع الاحتياج المتغير.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "explain": "The nurse must also recognize that interventions have to be outcome focused but they also have to be adaptable to changing need. (Memo p.146 | PDF p.147)",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "L-T19-GEN-39",
@@ -1522,7 +1529,7 @@ const QUESTIONS = [
   "model": "The nurse supports the individual in a way that the individual's story is actively valued as a core part of the care delivery process. Interventions must be outcome focused but adaptable to changing need. The nurse engages person-centered, promotes social inclusion, self-determination and expertise, keeps practice recovery-focused in any setting, and works with the person, other professionals and agencies to shape services that aid recovery.",
   "hint": "Combine the story, adaptable interventions and the competencies.",
   "explain": "The nurse supports the individual in a way that the individual's story is actively valued as a core part of the care delivery process. Interventions must be outcome focused but adaptable to changing need. The nurse engages person-centered, promotes social inclusion, self-determination and expertise, keeps practice recovery-focused in any setting, and works with the person, other professionals and agencies to shape services that aid recovery.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "src": "Memo pp.144-147 | Topic 19"
  }
 ];
 const AM_MCQ = [];
@@ -1530,122 +1537,122 @@ const AM_QA = [
  {
   "id": "T19-CARD-01",
   "q": "What is recovery as a therapeutic process?",
-  "a": "An integral part of mental health nursing practice; a whole-person approach where meaning is embedded in the individual's hopes and aspirations, plus social inclusion. — جزء أساسي ونهج شامل.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "a": "An integral part of mental health nursing practice; a whole-person approach where meaning is embedded in the individual's hopes and aspirations, plus social inclusion.\nجزء أساسي ونهج شامل.",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-CARD-02",
   "q": "⚠ Trap: is recovery just eliminating symptoms?",
-  "a": "No — that is the narrow view. Recovery is whole-person: hopes, aspirations, and living a meaningful life within society. — النظرة الضيقة.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "a": "No — that is the narrow view. Recovery is whole-person: hopes, aspirations, and living a meaningful life within society.\nالنظرة الضيقة.",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-CARD-03",
   "q": "What are the four competencies of recovery nurses?",
-  "a": "Engage person-centered promoting inclusion; recovery-focused practice in any setting valuing the meaning of distress; promote self-determination and expertise; work with people, professionals and agencies to shape services. — الكفاءات الأربعة.",
-  "src": "v5 p.185 — 2. Competencies"
+  "a": "Engage person-centered promoting inclusion; recovery-focused practice in any setting valuing the meaning of distress; promote self-determination and expertise; work with people, professionals and agencies to shape services.\nالكفاءات الأربعة.",
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-CARD-04",
   "q": "Why is the recovery approach a challenge?",
-  "a": "Professional and policy drivers exist but there is no single agreed definition of recovery. — مفيش تعريف واحد متفق عليه.",
-  "src": "v5 p.185 — 3. The Context"
+  "a": "Professional and policy drivers exist but there is no single agreed definition of recovery.\nمفيش تعريف واحد متفق عليه.",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-CARD-05",
   "q": "Recovery is relative to what?",
-  "a": "The individual and their circumstances; the process is constantly redefined by ever-changing needs. — نسبي لكل شخص واحتياجاته.",
-  "src": "v5 p.186 — 3. The Context"
+  "a": "The individual and their circumstances; the process is constantly redefined by ever-changing needs.\nنسبي لكل شخص واحتياجاته.",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-CARD-06",
   "q": "What are the four aims of recovery?",
-  "a": "Promoting wellbeing; maximizing opportunity; empowering individuals to take control; facilitating finding meaning and purpose. — أهداف التعافي الأربعة.",
-  "src": "v5 p.186 — 3. The Context"
+  "a": "Promoting wellbeing; maximizing opportunity; empowering individuals to take control; facilitating finding meaning and purpose.\nأهداف التعافي الأربعة.",
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-CARD-07",
   "q": "What are the four features of the recovery process?",
-  "a": "Whole-person approach; journey rather than destination; optimism, commitment and hope; support systematic but innovative. — ملامح العملية الأربعة.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "a": "Whole-person approach; journey rather than destination; optimism, commitment and hope; support systematic but innovative.\nملامح العملية الأربعة.",
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-CARD-08",
   "q": "What are the four models of recovery?",
-  "a": "Collaborative recovery model, strengths model, tidal model, wellbeing and recovery action plan approach. — النماذج الأربعة.",
-  "src": "v5 p.186 — 5. The Components of Recovery"
+  "a": "Collaborative recovery model, strengths model, tidal model, wellbeing and recovery action plan approach.\nالنماذج الأربعة.",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-CARD-09",
   "q": "Who created the tidal model?",
-  "a": "Mental health nurses in collaboration with mental health service users — particularly pertinent to mental health nurses. — الممرضات مع مستخدمي الخدمة.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "a": "Mental health nurses in collaboration with mental health service users — particularly pertinent to mental health nurses.\nالممرضات مع مستخدمي الخدمة.",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-CARD-10",
   "q": "What are the three tidal domains?",
-  "a": "Self-domain (narrative/story-telling), world domain (narrative shared with others), others domain (recovery enacted through care delivery). — مجالات Tidal التلاتة.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "a": "Self-domain (narrative/story-telling), world domain (narrative shared with others), others domain (recovery enacted through care delivery).\nمجالات Tidal التلاتة.",
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-CARD-11",
   "q": "⚠ Trap: self vs world vs others domain?",
-  "a": "Self = the story; world = the story shared; others = recovery enacted through care delivery. — القصة ثم مشاركتها ثم الرعاية.",
-  "src": "v5 p.187 — 5. The Components of Recovery (Tidal Model)"
+  "a": "Self = the story; world = the story shared; others = recovery enacted through care delivery.\nالقصة ثم مشاركتها ثم الرعاية.",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-CARD-12",
   "q": "What is the place of the individual's story?",
-  "a": "Actively valued as a core part of the care delivery process — the story is the heart of care, not just file information. — قصة المريض قلب الرعاية.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "a": "Actively valued as a core part of the care delivery process — the story is the heart of care, not just file information.\nقصة المريض قلب الرعاية.",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-CARD-13",
   "q": "How must recovery interventions be?",
-  "a": "Outcome focused but adaptable to changing need. — مركزة على النتيجة وقابلة للتكيف.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "a": "Outcome focused but adaptable to changing need.\nمركزة على النتيجة وقابلة للتكيف.",
+  "src": "Memo p.146 | PDF p.147"
  },
  {
   "id": "T19-CARD-14",
   "q": "What factors positively influence recovery?",
-  "a": "Positive sustainable relationships, meaningful activity, autonomy, resilience, personal growth, healthy living environment, supportive social network. — العوامل الإيجابية السبعة.",
-  "src": "v5 p.187 — 6. The Recovery Approach"
+  "a": "Positive sustainable relationships, meaningful activity, autonomy, resilience, personal growth, healthy living environment, supportive social network.\nالعوامل الإيجابية السبعة.",
+  "src": "Memo pp.144-147 | Topic 19"
  },
  {
   "id": "T19-CARD-15",
   "q": "What are the key values of recovery?",
-  "a": "Optimism, commitment and hope. — التفاؤل والالتزام والأمل.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "a": "Optimism, commitment and hope.\nالتفاؤل والالتزام والأمل.",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-CARD-16",
   "q": "Journey or destination?",
-  "a": "Recovery is viewed as a journey rather than a destination. — رحلة مش وجهة.",
-  "src": "v5 p.186 — 4. The Recovery Process"
+  "a": "Recovery is viewed as a journey rather than a destination.\nرحلة مش وجهة.",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-CARD-17",
   "q": "What does social inclusion mean in recovery?",
-  "a": "Individuals are supported to live meaningful lives within society. — حياة ليها معنى داخل المجتمع.",
-  "src": "v5 p.185 — 1. Recovery — Introduction"
+  "a": "Individuals are supported to live meaningful lives within society.\nحياة ليها معنى داخل المجتمع.",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-CARD-18",
   "q": "How should the nurse respond to evolving needs?",
-  "a": "Be receptive and responsive to the service user's ever-evolving needs, letting practice be positively redefined by these experiences. — استجابة للاحتياجات المتطورة.",
-  "src": "v5 p.186 — 3. The Context"
+  "a": "Be receptive and responsive to the service user's ever-evolving needs, letting practice be positively redefined by these experiences.\nاستجابة للاحتياجات المتطورة.",
+  "src": "Memo p.145 | PDF p.146"
  },
  {
   "id": "T19-CARD-19",
   "q": "What does the nurse promote in the individual?",
-  "a": "Self-determination and expertise, using personal qualities and interpersonal skills to maintain a recovery-focused therapeutic relationship. — تقرير المصير والخبرة.",
-  "src": "v5 p.185 — 2. Competencies"
+  "a": "Self-determination and expertise, using personal qualities and interpersonal skills to maintain a recovery-focused therapeutic relationship.\nتقرير المصير والخبرة.",
+  "src": "Memo p.144 | PDF p.145"
  },
  {
   "id": "T19-CARD-20",
   "q": "⚠ Trap: one definition of recovery for everyone?",
-  "a": "No — recovery differs from person to person and changes with needs; the nurse listens and responds rather than applying a ready recipe. — مش وصفة جاهزة.",
-  "src": "v5 p.186 — 3. The Context"
+  "a": "No — recovery differs from person to person and changes with needs; the nurse listens and responds rather than applying a ready recipe.\nمش وصفة جاهزة.",
+  "src": "Memo pp.144-147 | Topic 19"
  }
 ];
 
@@ -1720,7 +1727,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -1956,10 +1963,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 19   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
